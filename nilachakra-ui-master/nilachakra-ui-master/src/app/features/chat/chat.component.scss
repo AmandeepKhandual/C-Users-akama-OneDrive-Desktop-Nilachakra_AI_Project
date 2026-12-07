@@ -1,0 +1,140 @@
+/* ================== Layout variables ================== */
+$sidebar-width: 72px;
+$sidebar-bg: #121416;
+$main-bg: #0f1111;
+$muted: #9aa0a6;
+
+/* ================== Chat Layout ================== */
+.chat-page {
+  display: flex;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.sidebar {
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.6);
+  transition: transform 240ms ease;
+}
+
+.sidebar-top {
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  gap:12px;
+  margin-bottom: 8px;
+}
+
+.logo, .brand-logo {
+  width:40px;
+  height:40px;
+  object-fit:contain;
+}
+
+.sidebar-nav {
+  margin-top: 20px;
+  display:flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-btn {
+  color: $muted;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  margin-bottom: 8px;
+}
+
+/* ================== Main Area ================== */
+.main {
+  flex: 1;
+  display:flex;
+  flex-direction: column;
+  margin-left: $sidebar-width; /* leave space for fixed sidebar */
+}
+
+.center-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  padding-bottom: 160px; /* space for floating composer */
+}
+
+.center-stage > app-chat-window {
+  width: 760px;
+  max-width: 92%;
+}
+
+/* ================== Mobile ================== */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.chat-page.mobile-open .mobile-overlay {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-header {
+  display: none;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mobile-menu-btn {
+  color: var(--color-text) !important;
+  padding: 8px !important;
+}
+
+.mobile-logo {
+  height: 32px;
+  margin-left: 8px;
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 1200px) {
+  .center-stage > app-chat-window { 
+    width: 90%; 
+    max-width: 900px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar { 
+    width: 56px; 
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+  }
+  .main { margin-left: 56px; }
+}
+
+@media (max-width: 480px) {
+  .mobile-header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 998;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  .main { margin-left: 0; width: 100%; }
+  .center-stage { padding: 12px; padding-bottom: 120px; }
+  .chat-page.mobile-open { overflow: hidden; }
+}

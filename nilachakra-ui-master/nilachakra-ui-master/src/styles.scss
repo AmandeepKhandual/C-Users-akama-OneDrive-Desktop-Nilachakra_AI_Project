@@ -1,0 +1,185 @@
+/* ================== GLOBAL IMPORTS ================== */
+@import 'primeng/resources/themes/lara-dark-indigo/theme.css';
+@import 'primeng/resources/primeng.min.css';
+@import 'primeicons/primeicons.css';
+@import 'highlight.js/styles/github-dark.css'; /* Code blocks */
+
+/* ================== FONT ================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ===== COLORS ===== */
+  --color-bg: #212121;          /* Page background */
+  --color-surface: #1a1a1a;     /* Cards, panels, dialogs */
+  --color-text: #e6e6e6;        /* Main text */
+  --color-muted: #9a9a9a;       /* Subtle text */
+  --color-primary-start: #2a2a2a; /* Button / primary start */
+  --color-primary-end: #111111;   /* Button / primary end */
+  --color-accent-start: #3a3a3a;  /* Hover / focus accent start */
+  --color-accent-end: #1a1a1a;    /* Hover / focus accent end */
+  --color-error: #f87171;
+  --color-success: #4ade80;
+
+  /* ===== SHADOWS ===== */
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.6);
+
+  /* ===== FONTS ===== */
+  --font-family-base: 'Inter', sans-serif;
+  --transition: 0.3s ease;
+}
+
+/* ================== GLOBAL RESET ================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden; /* Scrolls inside components */
+  transition: background var(--transition), color var(--transition);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+/* ================== PRIMENG OVERRIDES ================== */
+.p-card, .p-panel, .p-dialog .p-dialog-content,.p-dialog .p-dialog-header {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  box-shadow: var(--card-shadow) !important;
+//   border-radius: 10px !important;
+}
+
+.p-button, .p-button.p-button-text {
+  color: var(--color-text) !important;
+}
+
+.p-button:not(.p-button-text) {
+  background: linear-gradient(180deg, var(--color-primary-start), var(--color-primary-end)) !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5) !important;
+}
+
+.p-inputtext, .p-dropdown .p-dropdown-label, .p-inputtextarea, textarea {
+  background: rgba(255,255,255,0.02) !important;
+  color: var(--color-text) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 6px;
+}
+
+.model-menu, .p-dropdown-items, .p-overlaypanel {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+/* ================== AVATAR / BUBBLES ================== */
+.p-avatar {
+  background: linear-gradient(180deg, var(--color-primary-start), var(--color-primary-end)) !important;
+  color: var(--color-text) !important;
+  border-radius: 50% !important;
+}
+
+.bubble {
+  background: rgba(255,255,255,0.03);
+  color: var(--color-text);
+  border-radius: 12px;
+  padding: 12px;
+  max-width: 100%;
+  white-space: pre-wrap;
+}
+
+.message.user .bubble {
+  background: var(--color-primary-start);
+  color: var(--color-text); 
+  max-width: calc(100% - 100px);
+}
+
+.message.ai .bubble {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* ================== SCROLLBARS ================== */
+.messages::-webkit-scrollbar { width: 10px; }
+.messages::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+}
+
+/* ================== COMPONENT SPECIFIC ================== */
+/* Login, sidebar, tables, dialogs will inherit colors via CSS variables */
+
+/* Tables */
+.p-datatable tbody tr:hover {
+  background-color: rgba(255,255,255,0.05);
+  cursor: pointer;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 1200px) {
+  .p-card, .p-panel {
+    width: 95% !important;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body { font-size: 14px; }
+  .p-button { padding: 0.5rem 1rem !important; }
+  .p-card, .p-panel { padding: 1rem !important; }
+}
+
+@media (max-width: 480px) {
+  html, body { font-size: 13px; }
+  .composer {
+    width: calc(100% - 32px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    padding: 8px !important;
+  }
+  .p-dialog { width: 90vw !important; max-height: 90vh !important; }
+}
+
+/* ================== TRANSITIONS ================== */
+* {
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+/* ================== SIMPLE GLOBAL TOOLTIP ON TOP ================== */
+.p-tooltip { 
+  color: #fff !important;   
+  font-size: 0.75rem !important;
+  padding: 3px 6px !important;
+  border-radius: 4px !important;
+  max-width: 200px !important;
+  text-align: center;
+  z-index: 9999 !important;
+
+  /* Position top by default */
+  transform-origin: bottom center !important;
+}
+
+/* Arrow color same as background */
+.p-tooltip:after {
+  border-top-color: #333 !important;
+}
+
+/* ================== CLICKABLE ICON HOVER ================== */
+
+.pi {
+  color: var(--color-text);
+  transition: color 0.3s ease;
+}
+
+/* Hover color only for clickable icons */
+button .pi:hover,
+a .pi:hover,
+.pi[role="button"]:hover,
+.pi.clickable:hover,
+[style*="cursor: pointer"] .pi:hover {
+  color: #00bcd4 !important;
+}

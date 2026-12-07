@@ -1,0 +1,25 @@
+server:
+  port: ${PORT}
+spring:
+  application:
+    name: nilachakra-brain
+  webflux:
+    base-path: ${BASE_PATH}
+logging:
+  level:
+    root: INFO
+
+open-router:
+  api-key: ${OPEN_ROUTER_API_KEY}
+  base-url: ${OPEN_ROUTER_BASE_URL}
+  uri: ${OPEN_ROUTER_URI}
+repos:
+  service:
+    base-url: ${REPOS_SERVICE_BASE_URL}
+app:
+  keepalive:
+    interval: ${APP_KEEP_ALIVE_INTERVAL}
+  self-health-url: ${APP_SELF_HEALTH_URL}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS}

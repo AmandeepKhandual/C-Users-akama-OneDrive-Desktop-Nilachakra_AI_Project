@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: nilachakra-repository
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+server:
+  port: ${PORT}
+  servlet:
+    context-path: ${CONTEXT_PATH}
+
+logging:
+  level:
+    root: INFO
+app:
+  keepalive:
+    interval: ${APP_KEEP_ALIVE_INTERVAL}
+  self-health-url: ${APP_SELF_HEALTH_URL}
